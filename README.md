@@ -196,16 +196,16 @@ Mamont is **delivered as a packaged installation** for one organisation — its 
 
 ## 🖼️ Screenshots
 
-> Screenshots from a Mamont installation (Senior Admin view), followed by two **concept illustrations** drawn in the Drogoz brand style with illustrative figures.
+> Real screenshots from a Mamont installation (Senior Admin view). Every installation is delivered to one organisation, so the interface you see is what your team gets.
 
 <table>
 <tr>
-<td width="50%" align="center"><img src="assets/mamont-dashboard.png" alt="Senior Admin dashboard — net operating result, deposit revenue and outflow, central inflow, fees, payroll, loans — with the Drog AI panel open on the right"/><br/><sub>Senior Admin dashboard — net operating result, deposit revenue and outflow, central inflow, fees, payroll, loans — with the Drog AI panel open on the right</sub></td>
-<td width="50%" align="center"><img src="assets/mamont-transaction-pool.png" alt="Deposit transaction pool — every uncategorised movement with wallet, asset, USD at event, classification and confirmation status; Manual add and Export CSV"/><br/><sub>Deposit transaction pool — every uncategorised movement with wallet, asset, USD at event, classification and confirmation status; Manual add and Export CSV</sub></td>
+<td width="50%" align="center"><img src="assets/mamont-sign-in.png" alt="Sign in — no public registration; every account is created by the Senior Admin"/><br/><sub>Sign in — no public registration; every account is created by the Senior Admin</sub></td>
+<td width="50%" align="center"><img src="assets/mamont-dashboard.png" alt="Senior Admin dashboard — net operating result, deposit revenue and outflow, exchange profit, network fees, central inflow / outflow, payroll, loans; deposits summary below"/><br/><sub>Senior Admin dashboard — net operating result, deposit revenue and outflow, exchange profit, network fees, central inflow / outflow, payroll, loans; deposits summary below</sub></td>
 </tr>
 <tr>
-<td width="50%" align="center"><img src="assets/mamont-dashboard.svg" alt="Finance Chief dashboard — concept illustration in the Drogoz brand style (illustrative figures)"/><br/><sub>Finance Chief dashboard — concept illustration in the Drogoz brand style (illustrative figures)</sub></td>
-<td width="50%" align="center"><img src="assets/mamont-reconciliation.svg" alt="Reconciliation chain, structural rules and the append-only audit log — concept illustration"/><br/><sub>Reconciliation chain, structural rules and the append-only audit log — concept illustration</sub></td>
+<td width="50%" align="center"><img src="assets/mamont-transaction-pool.png" alt="Deposit transaction pool — every uncategorised movement with wallet, asset, USD at event, classification and confirmation status; Manual add and Export CSV"/><br/><sub>Deposit transaction pool — every uncategorised movement with wallet, asset, USD at event, classification and confirmation status; Manual add and Export CSV</sub></td>
+<td width="50%" align="center"><img src="assets/mamont-classify.png" alt="Transaction drawer — full movement detail, linked transfers and the classification picker (swap, transfer to Central, internal transfer, refund, exchange return…)"/><br/><sub>Transaction drawer — full movement detail, linked transfers and the classification picker (swap, transfer to Central, internal transfer, refund, exchange return…)</sub></td>
 </tr>
 </table>
 
