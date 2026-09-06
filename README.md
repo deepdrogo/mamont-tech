@@ -42,24 +42,103 @@
 
 ## 🧭 Overview
 
-**Mamont** (Drogoz Mamont Finance Technology) is a financial operations and cryptocurrency accounting platform built for companies whose money moves on-chain. It tracks an auditable chain from a blockchain event through wallet movement, classification and company / employee / expense attribution to the financial ledger, dashboards, reports, CSV exports and the audit log — without ever counting one economic event as revenue twice.
+**Mamont** (Drogoz Mamont Finance Technology) is a crypto-financial operations and accounting platform built for companies whose money moves on-chain. It controls the whole chain from a blockchain event to the report — wallet movement, classification, company / employee / expense attribution, the financial ledger, dashboards, reports, CSV exports and the audit log — so that **one economic event is never counted as revenue twice**.
 
-Deposit flows are read left to right: **Deposit → Swap (sent) → After Swap Inbound (came back, on any wallet) → Central Settlement**. *After swap* is a classification mark, not a wallet type, so swapped funds that land on an ordinary Deposit or Central wallet are recognised and excluded from revenue automatically.
+Deposit flows are read left to right: **Deposit → Swap (sent) → After Swap Inbound (came back, on any wallet) → Central Settlement**. *After swap* is a classification mark, not a wallet type, so swapped funds that land on an ordinary Deposit or Central wallet are recognised and excluded from revenue automatically. Exchange deals are accounted separately: what came in for a swap and what went back out — the income is the **spread only**, never deposit revenue.
 
-Mamont monitors **public addresses only** — no private keys or seed phrases are ever stored. Blockchain data arrives webhook-first through a provider abstraction (Tatum today), money is `Decimal` end to end, every financial record is append-only, and a **Drog AI** assistant acts inside the system exclusively through audited, revertible tools. It runs in production as a private, per-company deployment — access is arranged individually through Drogoz Network.
+Mamont monitors **public addresses only** — no private keys or seed phrases are ever stored. Blockchain data arrives webhook-first through a provider abstraction (Tatum today), money is `Decimal` end to end, every financial record is append-only, and a **Drog AI** assistant acts inside the system exclusively through audited, revertible tools. Inside the app there is also a built-in **Team Chat** for staff, an in-app notification center, live WebSocket updates and two private Telegram bots.
+
+Mamont is **delivered as a packaged installation** for one organisation — its own database, wallets, roles, backups and integrations — and the client pays a **monthly licence**. The price is agreed individually. Access is arranged through Drogoz Network; there is no public sign-up.
 
 <table>
 <tr>
 <td align="center" width="25%"><b>Category</b><br/><sub>Finance</sub></td>
 <td align="center" width="25%"><b>Status</b><br/><sub>Live</sub></td>
 <td align="center" width="25%"><b>Bundle</b><br/><sub>Not bundled — private deployment</sub></td>
-<td align="center" width="25%"><b>Pricing</b><br/><sub>By arrangement</sub></td>
+<td align="center" width="25%"><b>Pricing</b><br/><sub>Monthly licence · by negotiation</sub></td>
 </tr>
 </table>
 
 <img src="assets/divider.svg" width="100%" height="4" alt=""/>
 
 ## ✨ Key features
+
+### 💰 Deposits
+
+- **Deposit overview & analytics** — revenue, outflow, average per day, best day, deposits per period, inflow vs outflow and cumulative revenue charts.
+- **Transaction pool** — every uncategorised deposit-wallet movement in one place: filter by wallet, asset, amount, date, status, source or link state; select many and classify them together; *Manual add* and *Export CSV*.
+- **Classified transactions & classification history** — what was classified, by whom, when, and every revision since.
+- **Swap chain** — Deposit → Swap → After Swap (came back) → Central Settlement, visible as one chain.
+- **Returned funds (refunds)** — refunds tracked per client and deducted from revenue.
+- **Reconciliation** — deposit inflow, minus refunds, minus what the swap consumed, against the settlement that reached Central.
+- **Exchange & external companies** — exchange deals (in for a swap, back out — income is the spread only) and the shares held for external companies, deducted from revenue.
+- **Deposit wallet monitoring** — balances, lifecycle, last webhook, delayed / catch-up state.
+
+### 🏛️ Central finance
+
+- **Central pool & overview** — central inflow, net flow, settlement from deposits, expenses, affiliate spend, partner payouts, loans issued.
+- **Auto-classification rules** — rules that classify recurring movements automatically.
+- **Expenses & expense settlement** — expense ledger and the settlement of expenses against the central pool.
+- **Network fees** — blockchain fees tracked and set aside separately from revenue.
+- **Cash & cash-out** — cash accounts and a cash ledger; balances are recomputed from entries, never edited by hand.
+
+### 🏢 Organisation
+
+- **Companies, offices, departments** — attribution units for every movement, with per-company overviews.
+- **Employees** — accounting entities for attribution and payroll, *not* logins; effective-dated assignments.
+- **Payroll** — salaries, commission rates, payroll periods, advances.
+- **Partners, affiliates, loans** — business entities, agencies, payouts, spend analytics and loan balances that always agree with their ledgers.
+
+### ⚙️ Operations
+
+- **CSV exports with approval** — HMAC-signed, expiring, audited download links; sensitive exports go through the approval workflow.
+- **Approval workflow** — approve / reject / cancel with a comment on every sensitive action (wallet lifecycle, full re-reads, restores, exports).
+- **In-app notifications** — new unclassified transaction, sync error, export ready, approval requested, backup finished, reconciliation done; *Seen* clears the badge, *Read* marks the specific entry.
+- **Telegram bots** — external alerts and daily / monthly reports (see below).
+- **Wallet health** — per-wallet monitoring state, last webhook, delayed flags and cursor catch-up.
+- **Live updates over WebSocket** — transactions, dashboard, approvals, wallet health and chat refresh instantly, scoped by permission: a Deposit Assistant receives only its own wallets.
+- **Comments on transactions** — a discussion thread per movement; comments are never deleted.
+- **Global search** — a command palette that finds a hash, a wallet, a comment or a page in one keystroke.
+
+### 🛠️ Administration
+
+- **Roles & permissions** — Senior Admin, Finance Chief, Finance Manager, Deposit Manager, Deposit Assistant (only explicitly assigned wallets, enforced by the API), Affiliate Manager — plus per-user permission overrides.
+- **Audit log** — append-only; UPDATE and DELETE are revoked from the application database role, so nothing can be erased.
+- **User activity** — sign-ins, audited actions, comments and navigation (pages, filters, searches) per user, for the Senior Admin.
+- **Backup / restore** — nightly and on-demand backups with checksums and an 18-file accounting CSV package; validated, approval-gated restores.
+- **System health & settings** — maintenance mode, monitoring pause, integrations, provider health, `dmft_verify --strict`.
+- **AI assistant** — works through the system's own tools with the user's permissions; every action is logged and can be undone.
+
+### 📜 Core rules
+
+- **Revenue is computed, never stored separately** — one selector feeds every dashboard, report, rollup and CSV.
+- **Financial records are never deleted** — they are archived, or a reversing entry is posted.
+- **Blockchain: public addresses only** — no private keys, no seed phrases, ever.
+- **A manual transaction merges with the automatic one** — it is verified, not duplicated.
+
+### 💬 Team Chat — built-in live chat for staff
+
+- A floating button in the bottom-right corner opens an **internal chat between employees** (not with clients).
+- **Team board** — one shared channel that everyone can read and write.
+- **Direct messages** — one-to-one, visible only to the two participants.
+- **Instant delivery over WebSocket** (`chat.message`); an **unread badge and a small preview** when the chat is closed.
+- **History is loaded from the REST API** in pages of 50, so a dropped socket never loses a message.
+- **Escape steps back**: conversation → list → close. Permission: `chat.use`.
+- *What it deliberately does not do:* it never touches financial records — text only, it cannot change totals; no file or image uploads; no group channels beyond the shared board; messages are capped at **4,000 characters**.
+
+### ✦ Drog AI assistant — a separate panel, not a chat
+
+- Lives in the right-hand panel and **works inside the system**: classification, search, reports, creating an employee, and more — in plain language.
+- **Only with the permissions the user has** — a Deposit Assistant asking for “all wallets” sees only theirs.
+- **Action history and undo** — every tool call is stored; mutating actions keep the state they replaced and can be reverted. Irreversible actions are confirmed first.
+- **Conversation list** — past sessions are kept and can be resumed.
+
+### 🤖 Telegram bots — external notifications
+
+- **Two private bots** — not publicly discoverable; they only talk to Telegram IDs added by an admin. An unauthorised person receives no financial information.
+- **Deposit Activity bot** — new inbound / outbound movements, classifications, daily and monthly deposit reports.
+- **Central Finance bot** — central transactions, expenses, payroll, loans, cash-out.
+- **Commands** — `/start` `/help` `/status` `/today`.
 
 ### 🧾 Accounting that cannot drift
 
@@ -81,29 +160,22 @@ Mamont monitors **public addresses only** — no private keys or seed phrases ar
 - **Hash-level duplicate protection** — `GET /wallets/{id}/check-txid` checks a hash live before a manual entry is even submitted; a duplicate is rejected with `409 duplicate_transaction`.
 - **Webhook trust model** — a random token in the path, HMAC verification when present, and ingestion that re-reads the transaction from the provider, so a forged webhook can cause an extra read but never a fabricated movement.
 
-### 🏢 Modules
+### 🔐 Security
 
-- **Dashboard & analytics** — role-aware dashboards, day/week/month buckets in the accounting timezone, deposit revenue, outflow, exchange profit, funds held for external companies.
-- **Deposits & Central finance** — deposit pools, clients, returned funds, deposit analytics, the central pool and overview.
-- **Wallets & transactions** — monitored wallets, balances, lifecycle, wallet health, movements, classifications, revisions, transfer groups and adjustments.
-- **Reconciliation** — deposit-to-central settlement reporting: inflow, minus refunds, minus what the swap consumed, against what reached Central.
-- **Expenses, cash & payroll** — expense ledger, cash accounts and cash ledger, cash-out, commission rates, payroll periods, salaries and advances.
-- **Partners, affiliates & loans** — business entities, agencies, payouts, spend analytics and loan balances that always agree with their ledgers.
-- **Approvals, exports & backups** — approval workflow for sensitive actions, HMAC-signed expiring CSV exports, nightly backups with checksums and an 18-file accounting CSV package, validated restores.
-- **Notifications & Telegram** — in-app notification center and two Telegram bots for alerts and summaries.
-
-### ✦ Drog AI inside
-
-- **Tool-use assistant** — the assistant only ever acts through registered tools that call the application's own services, so every permission check, accounting rule and audit entry applies exactly as from the interface.
-- **Every action is recorded and revertible** — mutating actions keep the state they replaced and can be reverted from the panel's history; irreversible actions are confirmed first.
-- **Scoped like the user** — a Deposit Assistant asking for “all wallets” sees only theirs.
-
-### 🔐 Roles & security
-
-- **Six roles** — Senior Admin, Finance Chief, Finance Manager, Deposit Manager, Deposit Assistant (only explicitly assigned wallets, enforced by the API) and Affiliate Manager, plus per-user permission overrides.
-- **An employee is not a user** — employees are accounting entities for attribution and payroll; creating one never creates a login.
 - **Hardened by default** — HttpOnly/Secure/SameSite session cookies, CSRF on every unsafe method, Argon2 hashing, lockout, no public registration anywhere (asserted by tests), object-level wallet permissions in every queryset, append-only audit log, HSTS/CSP/security headers, rate limiting.
 - **Verifiable operations** — `dmft_verify --strict` checks services, migrations, indexes, audit immutability, the role matrix, decimal money columns, provider health and ledger balances.
+
+<img src="assets/divider.svg" width="100%" height="4" alt=""/>
+
+## 📦 Delivery & licensing
+
+| | |
+|---|---|
+| **Delivery** | Mamont is handed over as a **packaged installation** for one organisation — its own database, wallets, roles, integrations and backups. Nothing is shared between clients. |
+| **Licence** | The client pays a **monthly licence** for as long as the system is in use. |
+| **Price** | **By negotiation** — depends on the organisation, the number of wallets and chains, and the integrations required. |
+| **Access** | No public sign-up. Users are created by the Senior Admin; Telegram bots only talk to IDs added by an admin. |
+| **Source code** | Private repository; the client receives the packaged build, updates and support. |
 
 <img src="assets/divider.svg" width="100%" height="4" alt=""/>
 
@@ -124,12 +196,16 @@ Mamont monitors **public addresses only** — no private keys or seed phrases ar
 
 ## 🖼️ Screenshots
 
-> Mamont is a private deployment holding real company finances, so no production screenshots are published. The images below are **concept mockups** of the interface drawn in the Drogoz brand style with **illustrative figures** — not product screenshots.
+> Screenshots from a Mamont installation (Senior Admin view), followed by two **concept illustrations** drawn in the Drogoz brand style with illustrative figures.
 
 <table>
 <tr>
-<td width="50%" align="center"><img src="assets/mamont-dashboard.svg" alt="Mamont — Finance Chief dashboard (concept mockup, illustrative figures)"/><br/><sub>Mamont — Finance Chief dashboard (concept mockup, illustrative figures)</sub></td>
-<td width="50%" align="center"><img src="assets/mamont-reconciliation.svg" alt="Mamont — reconciliation chain, structural rules and the append-only audit log (concept mockup)"/><br/><sub>Mamont — reconciliation chain, structural rules and the append-only audit log (concept mockup)</sub></td>
+<td width="50%" align="center"><img src="assets/mamont-dashboard.png" alt="Senior Admin dashboard — net operating result, deposit revenue and outflow, central inflow, fees, payroll, loans — with the Drog AI panel open on the right"/><br/><sub>Senior Admin dashboard — net operating result, deposit revenue and outflow, central inflow, fees, payroll, loans — with the Drog AI panel open on the right</sub></td>
+<td width="50%" align="center"><img src="assets/mamont-transaction-pool.png" alt="Deposit transaction pool — every uncategorised movement with wallet, asset, USD at event, classification and confirmation status; Manual add and Export CSV"/><br/><sub>Deposit transaction pool — every uncategorised movement with wallet, asset, USD at event, classification and confirmation status; Manual add and Export CSV</sub></td>
+</tr>
+<tr>
+<td width="50%" align="center"><img src="assets/mamont-dashboard.svg" alt="Finance Chief dashboard — concept illustration in the Drogoz brand style (illustrative figures)"/><br/><sub>Finance Chief dashboard — concept illustration in the Drogoz brand style (illustrative figures)</sub></td>
+<td width="50%" align="center"><img src="assets/mamont-reconciliation.svg" alt="Reconciliation chain, structural rules and the append-only audit log — concept illustration"/><br/><sub>Reconciliation chain, structural rules and the append-only audit log — concept illustration</sub></td>
 </tr>
 </table>
 
@@ -170,7 +246,8 @@ flowchart LR
 <td width="50%" valign="top"><b>🤝 Affiliate & partner operations</b><br/><sub>Agencies, payouts and spend analytics next to the revenue they generate; loan and cash balances that always match their ledgers.</sub></td>
 </tr>
 <tr>
-<td colspan="2" valign="top"><b>🛡️ Security-conscious operators</b><br/><sub>Public-address monitoring only — no keys, no seed phrases — behind server-side authorization and approval workflows for sensitive actions.</sub></td>
+<td width="50%" valign="top"><b>🛡️ Security-conscious operators</b><br/><sub>Public-address monitoring only — no keys, no seed phrases — behind server-side authorization and approval workflows for sensitive actions.</sub></td>
+<td width="50%" valign="top"><b>👥 Distributed finance teams</b><br/><sub>Team Chat for staff, comments on every transaction, in-app notifications and Telegram bots keep the whole team on one page — without leaving the system.</sub></td>
 </tr>
 </table>
 
@@ -178,7 +255,7 @@ flowchart LR
 
 ## 💳 Pricing
 
-> **Mamont is a private, per-company deployment.** It is not listed in the public catalogue and is not part of any bundle — each installation is set up for one organisation, with its own database, wallets, roles and backups. Pricing is agreed individually: [contact @drogoz on Telegram](https://t.me/drogoz) or write to [hello@drogoz.network](mailto:hello@drogoz.network).
+> **Mamont is a private, per-company deployment on a monthly licence.** It is delivered as a packaged installation for one organisation — its own database, wallets, roles, integrations and backups — and the client pays a monthly licence for as long as the system is in use. It is not listed in the public catalogue and is not part of any bundle. **The price is agreed by negotiation**: [contact @drogoz on Telegram](https://t.me/drogoz) or write to [hello@drogoz.network](mailto:hello@drogoz.network).
 
 <img src="assets/divider.svg" width="100%" height="4" alt=""/>
 
