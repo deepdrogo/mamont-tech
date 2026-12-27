@@ -10,16 +10,16 @@
 
 ### Drogoz Mamont Finance Technology — cryptocurrency accounting you can audit.
 
-<img src="https://img.shields.io/badge/Category-Finance-c9a855?style=for-the-badge&labelColor=0d0d0d" alt="Category: Finance"/>
-<img src="https://img.shields.io/badge/Status-Live-ffffff?style=for-the-badge&labelColor=0d0d0d" alt="Status: Live"/>
-<a href="https://t.me/drogoz"><img src="https://img.shields.io/badge/Access-private%20deployment-1a1a1a?style=for-the-badge&labelColor=0d0d0d&logo=googlechrome&logoColor=white" alt="Access: private deployment"/></a>
-<a href="https://t.me/drogoz"><img src="https://img.shields.io/badge/Telegram-%40drogoz-1a1a1a?style=for-the-badge&labelColor=0d0d0d&logo=telegram&logoColor=white" alt="Telegram"/></a>
-<img src="https://img.shields.io/badge/Source-private%20repository-1a1a1a?style=for-the-badge&labelColor=0d0d0d&logo=github&logoColor=white" alt="Source: private repository"/>
-<a href="https://drogoz.network"><img src="https://img.shields.io/badge/Part%20of-Drogoz%20Network-c9a855?style=for-the-badge&labelColor=000000" alt="Part of Drogoz Network"/></a>
+<img src="https://img.shields.io/badge/Category-Finance-c9c9c9?style=for-the-badge&labelColor=0a0a0a" alt="Category: Finance"/>
+<img src="https://img.shields.io/badge/Status-Live-ffffff?style=for-the-badge&labelColor=0a0a0a" alt="Status: Live"/>
+<a href="https://t.me/drogoz"><img src="https://img.shields.io/badge/Access-private%20deployment-1f1f1f?style=for-the-badge&labelColor=0a0a0a&logo=googlechrome&logoColor=white" alt="Access: private deployment"/></a>
+<a href="https://t.me/drogoz"><img src="https://img.shields.io/badge/Telegram-%40drogoz-1f1f1f?style=for-the-badge&labelColor=0a0a0a&logo=telegram&logoColor=white" alt="Telegram"/></a>
+<img src="https://img.shields.io/badge/Source-private%20repository-1f1f1f?style=for-the-badge&labelColor=0a0a0a&logo=github&logoColor=white" alt="Source: private repository"/>
+<a href="https://drogoz.network"><img src="https://img.shields.io/badge/Part%20of-Drogoz%20Network-c9c9c9?style=for-the-badge&labelColor=000000" alt="Part of Drogoz Network"/></a>
 
 <br/>
 
- <a href="https://t.me/drogoz"><img src="https://img.shields.io/badge/%F0%9F%8E%A5%20%20Free%20live%20demonstration-c9a855?style=for-the-badge" alt="Demo"/></a>
+ <a href="https://t.me/drogoz"><img src="https://img.shields.io/badge/%F0%9F%8E%A5%20%20Free%20live%20demonstration-c9c9c9?style=for-the-badge" alt="Demo"/></a>
 
 </div>
 
@@ -46,7 +46,7 @@
 
 Deposit flows are read left to right: **Deposit → Swap (sent) → After Swap Inbound (came back, on any wallet) → Central Settlement**. *After swap* is a classification mark, not a wallet type, so swapped funds that land on an ordinary Deposit or Central wallet are recognised and excluded from revenue automatically. Exchange deals are accounted separately: what came in for a swap and what went back out — the income is the **spread only**, never deposit revenue.
 
-Mamont monitors **public addresses only** — no private keys or seed phrases are ever stored. Blockchain data arrives webhook-first through a provider abstraction (Tatum today), money is `Decimal` end to end, every financial record is append-only, and a **Drog AI** assistant acts inside the system exclusively through audited, revertible tools. Inside the app there is also a built-in **Team Chat** for staff, an in-app notification center, live WebSocket updates and two private Telegram bots.
+Mamont monitors **public addresses only** — no private keys or seed phrases are ever stored. Blockchain data arrives webhook-first through a provider abstraction (Tatum today), money is `Decimal` end to end, every financial record is append-only, and a **AI assistant** acts inside the system exclusively through audited, revertible tools. Inside the app there is also a built-in **Team Chat** for staff, an in-app notification center, live WebSocket updates and two private Telegram bots.
 
 Mamont is **delivered as a packaged installation** for one organisation — its own database, wallets, roles, backups and integrations — and the client pays a **monthly licence**. The price is agreed individually. Access is arranged through Drogoz Network; there is no public sign-up.
 
@@ -126,7 +126,7 @@ Mamont is **delivered as a packaged installation** for one organisation — its 
 - **Escape steps back**: conversation → list → close. Permission: `chat.use`.
 - *What it deliberately does not do:* it never touches financial records — text only, it cannot change totals; no file or image uploads; no group channels beyond the shared board; messages are capped at **4,000 characters**.
 
-### ✦ Drog AI assistant — a separate panel, not a chat
+### ✦ AI assistant — a separate panel, not a chat
 
 - Lives in the right-hand panel and **works inside the system**: classification, search, reports, creating an employee, and more — in plain language.
 - **Only with the permissions the user has** — a Deposit Assistant asking for “all wallets” sees only theirs.
@@ -189,7 +189,7 @@ Mamont is **delivered as a packaged installation** for one organisation — its 
 | Background | Celery worker + Celery Beat (database scheduler) |
 | Serving | Gunicorn with Uvicorn workers behind Nginx · TLS via Let's Encrypt |
 | Blockchain | Tatum (v4 Data API, v3 chain APIs, v3 webhook subscriptions) behind a provider abstraction |
-| AI | Drog AI assistant via tool use — Celery-run turns, results pushed over the events socket |
+| AI | AI assistant via tool use — Celery-run turns, results pushed over the events socket |
 | Quality | pytest (incl. 16 required accounting scenarios, exact money assertions against a mock provider) · vitest · ruff · tsc `--noEmit` · GitHub Actions CI |
 
 <img src="assets/divider.svg" width="100%" height="4" alt=""/>
@@ -216,7 +216,7 @@ Mamont is **delivered as a packaged installation** for one organisation — its 
 **From a blockchain event to an audited report**
 
 ```mermaid
-%%{init: {'theme': 'dark', 'themeVariables': { 'primaryColor': '#1a1a1a', 'primaryTextColor': '#ffffff', 'primaryBorderColor': '#c9a855', 'lineColor': '#c9a855', 'secondaryColor': '#0d0d0d', 'tertiaryColor': '#0d0d0d', 'clusterBkg': '#0d0d0d', 'clusterBorder': '#404040', 'edgeLabelBackground': '#0d0d0d', 'fontFamily': 'Inter, Segoe UI, sans-serif' } } }%%
+%%{init: {'theme': 'dark', 'themeVariables': { 'primaryColor': '#1f1f1f', 'primaryTextColor': '#ffffff', 'primaryBorderColor': '#c9c9c9', 'lineColor': '#c9c9c9', 'secondaryColor': '#0a0a0a', 'tertiaryColor': '#0a0a0a', 'clusterBkg': '#0a0a0a', 'clusterBorder': '#404040', 'edgeLabelBackground': '#0a0a0a', 'fontFamily': 'Inter, Segoe UI, sans-serif' } } }%%
 flowchart LR
     A["Blockchain event<br/>webhook-first · Tatum provider"] --> B["Wallet movement<br/>fingerprint = sha256(chain|wallet|txid|asset|dir|indexes)"]
     B --> C["Classification<br/>revenue · refund · swap · after-swap inbound · transfer"]
@@ -266,7 +266,7 @@ flowchart LR
 **A live demonstration is 100% free on every product.**<br/>
 See Mamont in action before you commit — our agent gets in touch and walks you through a live demonstration.
 
-<a href="https://t.me/drogoz"><img src="https://img.shields.io/badge/Request%20a%20free%20demonstration%20on%20Telegram-c9a855?style=for-the-badge&logo=telegram&logoColor=black" alt="Request a demonstration"/></a>
+<a href="https://t.me/drogoz"><img src="https://img.shields.io/badge/Request%20a%20free%20demonstration%20on%20Telegram-c9c9c9?style=for-the-badge&logo=telegram&logoColor=black" alt="Request a demonstration"/></a>
 
 <sub>Registration is handled by our team — get in touch and receive personal access.</sub>
 
@@ -297,12 +297,12 @@ See Mamont in action before you commit — our agent gets in touch and walks you
   <b>Made by <a href="https://drogoz.network">Drogoz Network</a></b><br/>
   <sub>One network — all your services · Premium SaaS Network</sub>
   <br/><br/>
-  <a href="https://github.com/deepdrogo/deepdrogo"><img src="https://img.shields.io/badge/%E2%86%90%20Back%20to%20the%20Drogoz%20Network%20profile-0d0d0d?style=flat-square" alt="Profile"/></a>
-  <a href="https://drogoz.network"><img src="https://img.shields.io/badge/drogoz.network-1a1a1a?style=flat-square&logo=googlechrome&logoColor=white" alt="Website"/></a>
-  <a href="https://t.me/drogoz"><img src="https://img.shields.io/badge/%40drogoz-1a1a1a?style=flat-square&logo=telegram&logoColor=white" alt="Telegram"/></a>
-  <a href="mailto:hello@drogoz.network"><img src="https://img.shields.io/badge/hello%40drogoz.network-1a1a1a?style=flat-square&logo=gmail&logoColor=white" alt="Email"/></a>
+  <a href="https://github.com/deepdrogo/deepdrogo"><img src="https://img.shields.io/badge/%E2%86%90%20Back%20to%20the%20Drogoz%20Network%20profile-0a0a0a?style=flat-square" alt="Profile"/></a>
+  <a href="https://drogoz.network"><img src="https://img.shields.io/badge/drogoz.network-1f1f1f?style=flat-square&logo=googlechrome&logoColor=white" alt="Website"/></a>
+  <a href="https://t.me/drogoz"><img src="https://img.shields.io/badge/%40drogoz-1f1f1f?style=flat-square&logo=telegram&logoColor=white" alt="Telegram"/></a>
+  <a href="mailto:hello@drogoz.network"><img src="https://img.shields.io/badge/hello%40drogoz.network-1f1f1f?style=flat-square&logo=gmail&logoColor=white" alt="Email"/></a>
   <br/><br/>
-  <sub><b>More from the network:</b> <a href="https://github.com/deepdrogo/drog-ai">Drog AI</a> · <a href="https://github.com/deepdrogo/mymask-ai">MyMask AI</a> · <a href="https://github.com/deepdrogo/replika">Replika</a> · <a href="https://github.com/deepdrogo/lidaro-ai">Lidaro AI</a> · <a href="https://github.com/deepdrogo/imperatori">IMPERATORI</a> · <a href="https://github.com/deepdrogo/zoi-talks">ZOI Talks</a> · <a href="https://github.com/deepdrogo/riderswap-io">RiderSwap</a> · <a href="https://github.com/deepdrogo/verifhub-ai">VerifHub AI</a> · <a href="https://github.com/deepdrogo/vadira-net">Vadira</a> · <a href="https://github.com/deepdrogo/skriper-io">Skriper</a> · <a href="https://github.com/deepdrogo/mytasker">MyTasker</a> · <a href="https://github.com/deepdrogo/drogscan">DrogScan</a></sub>
+  <sub><b>More from the network:</b> <a href="https://github.com/deepdrogo/mymask-ai">MyMask AI</a> · <a href="https://github.com/deepdrogo/replika">Replika</a> · <a href="https://github.com/deepdrogo/lidaro-ai">Lidaro AI</a> · <a href="https://github.com/deepdrogo/imperatori">IMPERATORI</a> · <a href="https://github.com/deepdrogo/zoi-talks">ZOI Talks</a> · <a href="https://github.com/deepdrogo/riderswap-io">RiderSwap</a> · <a href="https://github.com/deepdrogo/verifhub-ai">VerifHub AI</a> · <a href="https://github.com/deepdrogo/vadira-net">Vadira</a> · <a href="https://github.com/deepdrogo/skriper-io">Skriper</a> · <a href="https://github.com/deepdrogo/mytasker">MyTasker</a> · <a href="https://github.com/deepdrogo/drogscan">DrogScan</a></sub>
   <br/><br/>
   <sub>© 2026 Drogoz Network. All rights reserved. Provided strictly for lawful use — see the <a href="https://drogoz.network/legal/">Legal Center</a>. Each user is solely responsible for how they use the software.</sub>
 </div>
