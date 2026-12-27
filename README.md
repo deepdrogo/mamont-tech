@@ -196,16 +196,16 @@ Mamont is **delivered as a packaged installation** for one organisation — its 
 
 ## 🖼️ Screenshots
 
-> Real screenshots from a Mamont installation (Senior Admin view). Every installation is delivered to one organisation, so the interface you see is what your team gets.
+> These views show a local Mamont demo with fictional accounts and transactions. Branding varies by installation.
 
 <table>
 <tr>
-<td width="50%" align="center"><img src="assets/mamont-sign-in.png" alt="Sign in — no public registration; every account is created by the Senior Admin"/><br/><sub>Sign in — no public registration; every account is created by the Senior Admin</sub></td>
-<td width="50%" align="center"><img src="assets/mamont-dashboard.png" alt="Senior Admin dashboard — net operating result, deposit revenue and outflow, exchange profit, network fees, central inflow / outflow, payroll, loans; deposits summary below"/><br/><sub>Senior Admin dashboard — net operating result, deposit revenue and outflow, exchange profit, network fees, central inflow / outflow, payroll, loans; deposits summary below</sub></td>
+<td width="50%" align="center"><img src="assets/mamont-sign-in.png" alt="Demo charts comparing daily and weekly deposits by wallet group"/><br/><sub>Demo charts comparing daily and weekly deposits by wallet group</sub></td>
+<td width="50%" align="center"><img src="assets/mamont-dashboard.png" alt="Demo workspace with a 30-day overview of deposits and operating results"/><br/><sub>Demo workspace with a 30-day overview of deposits and operating results</sub></td>
 </tr>
 <tr>
-<td width="50%" align="center"><img src="assets/mamont-transaction-pool.png" alt="Deposit transaction pool — every uncategorised movement with wallet, asset, USD at event, classification and confirmation status; Manual add and Export CSV"/><br/><sub>Deposit transaction pool — every uncategorised movement with wallet, asset, USD at event, classification and confirmation status; Manual add and Export CSV</sub></td>
-<td width="50%" align="center"><img src="assets/mamont-classify.png" alt="Transaction drawer — full movement detail, linked transfers and the classification picker (swap, transfer to Central, internal transfer, refund, exchange return…)"/><br/><sub>Transaction drawer — full movement detail, linked transfers and the classification picker (swap, transfer to Central, internal transfer, refund, exchange return…)</sub></td>
+<td width="50%" align="center"><img src="assets/mamont-transaction-pool.png" alt="Demo transaction pool with filters and sample deposits"/><br/><sub>Demo transaction pool with filters and sample deposits</sub></td>
+<td width="50%" align="center"><img src="assets/mamont-classify.png" alt="Demo transaction details, rate review and classification"/><br/><sub>Demo transaction details, rate review and classification</sub></td>
 </tr>
 </table>
 
